@@ -1,0 +1,28 @@
+SimulacraBench submission
+
+Entry point: main.predict(frame, schema). All fitting happens inside predict() on the
+visible rows of the frame it receives. No respondent data are bundled, nothing is
+downloaded at run time, and no network access is used.
+
+Method
+Per-question probabilistic completion with a cross-fitted ensemble. Members: crowd
+marginal, Dirichlet backoff, empirical-Bayes hierarchical Dirichlet smoothing,
+averaged one-dependence estimators, a Dirichlet-process mixture of products of
+multinomials, a latent-trait Bayesian network with the questionnaire's skip graph,
+multinomial logistic regression, a shared multi-task neural network, a similarity
+model with learned column weights, histogram gradient boosting, and
+TabICL v2 used in context without fine-tuning. Members are combined per question by
+a linear pool whose weights maximise out-of-fold log likelihood under the grader's
+floor, followed by a per-question temperature, exact skip rules where the visible
+rows never break a gate, and the floor-optimal response.
+
+Third-party components
+TabICL v2 checkpoint tabicl-classifier-v2-20260212.ckpt from Hugging Face jingang/TabICL,
+SHA-256 bdc7dbd5e4ff21f8f0456fcf90c6b7cdf72dbea960f2d05b19bec19f9b3d4ed0, BSD 3-Clause
+(LICENSE_TabICL.txt), with the PyPI packages tabicl 2.2.0 and einops 0.8.2.
+NumPy, pandas, SciPy, scikit-learn, joblib and PyTorch from the hosted image.
+
+External data: none. Language models: none. Question wording: not used.
+
+License: the submission code is released under the MIT License (LICENSE.txt), which
+permits non-commercial research reproduction.
