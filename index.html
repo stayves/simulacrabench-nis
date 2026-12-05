@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Probabilistic skip-logic-aware survey completion | Team NIS, SimulacraBench</title>
+<meta name="description" content="Team NIS entry to SimulacraBench (NeurIPS 2026): predicting hidden survey answers, including “not asked”, with a per-question blend of eleven experts.">
+<meta property="og:title" content="Probabilistic skip-logic-aware survey completion using 11 heterogeneous models">
+<meta property="og:description" content="Team NIS entry to SimulacraBench (NeurIPS 2026): predicting hidden survey answers with a per-question blend of eleven experts.">
+<meta name="theme-color" content="#5A0F0F">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="topline">
+  <div class="wrap">
+    <span><strong>Team NIS</strong></span>
+    <span>Our entry to <a href="https://simulacrabench.org">SimulacraBench</a>, a NeurIPS 2026 competition</span>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Probabilistic skip‑logic‑aware survey completion using 11&nbsp;heterogeneous models</h1>
+      <p class="tagline">We predict every hidden survey answer, “not asked” included, by blending eleven experts with weights chosen per question on respondents they had not seen.</p>
+      <p class="authors">Arnur Togambayev and Semyon Chistyakov</p>
+      <p class="affil">Nazarbayev Intellectual School of Natural Sciences and Mathematics, Astana, Kazakhstan</p>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/stayves/simulacrabench-nis">Code on GitHub</a>
+        <a class="btn" id="video-btn" href="#video" hidden>Watch the video</a>
+        <a class="btn" id="poster-btn" href="poster.pdf" hidden>Poster (PDF)</a>
+      </div>
+    </div>
+    <figure class="grid-figure" aria-label="A survey table: answers we see are filled, answers we predict are outlined and fill with predicted shares">
+      <div class="qgrid" aria-hidden="true"><span class="cell k1"></span><span class="cell k4"></span><span class="cell k2"></span><span class="cell k3"></span><span class="cell k1"></span><span class="cell k1"></span><span class="cell k4"></span><span class="cell k2"></span><span class="cell k2"></span><span class="cell k3"></span><span class="cell k1"></span><span class="cell k1"></span><span class="cell k3"></span><span class="cell k3"></span><span class="cell k4"></span><span class="cell k4"></span><span class="cell k1"></span><span class="cell k4"></span><span class="cell k4"></span><span class="cell k2"></span><span class="cell k1"></span><span class="cell k3"></span><span class="cell k1"></span><span class="cell k2"></span><span class="cell k2"></span><span class="cell k2"></span><span class="cell k2"></span><span class="cell k2"></span><span class="cell k1"></span><span class="cell k2"></span><span class="cell k1"></span><span class="cell k1"></span><span class="cell k1"></span><span class="cell k2"></span><span class="cell k4"></span><span class="cell k2"></span><span class="cell k3"></span><span class="cell k3"></span><span class="cell k1"></span><span class="cell k4"></span><span class="cell k3"></span><span class="cell k4"></span><span class="cell k2"></span><span class="cell k1"></span><span class="cell k2"></span><span class="gap"></span><span class="cell k2"></span><span class="cell k1"></span><span class="cell k3"></span><span class="cell h"><span class="fill" style="transition-delay:0ms"><span class="y" style="height:61%"></span><span class="n" style="height:31%"></span><span class="s" style="height:8%"></span></span></span><span class="cell h"><span class="fill" style="transition-delay:120ms"><span class="y" style="height:22%"></span><span class="n" style="height:70%"></span><span class="s" style="height:8%"></span></span></span><span class="cell h"><span class="fill" style="transition-delay:240ms"><span class="y" style="height:8%"></span><span class="n" style="height:12%"></span><span class="s" style="height:80%"></span></span></span><span class="cell h"><span class="fill" style="transition-delay:360ms"><span class="y" style="height:48%"></span><span class="n" style="height:44%"></span><span class="s" style="height:8%"></span></span></span><span class="cell h"><span class="fill" style="transition-delay:480ms"><span class="y" style="height:15%"></span><span class="n" style="height:10%"></span><span class="s" style="height:75%"></span></span></span><span class="cell h"><span class="fill" style="transition-delay:600ms"><span class="y" style="height:70%"></span><span class="n" style="height:25%"></span><span class="s" style="height:5%"></span></span></span><span class="cell k3"></span><span class="cell k1"></span><span class="cell k3"></span><span class="cell h"><span class="fill" style="transition-delay:260ms"><span class="y" style="height:35%"></span><span class="n" style="height:57%"></span><span class="s" style="height:8%"></span></span></span><span class="cell h"><span class="fill" style="transition-delay:380ms"><span class="y" style="height:5%"></span><span class="n" style="height:7%"></span><span class="s" style="height:88%"></span></span></span><span class="cell h"><span class="fill" style="transition-delay:500ms"><span class="y" style="height:55%"></span><span class="n" style="height:35%"></span><span class="s" style="height:10%"></span></span></span><span class="cell h"><span class="fill" style="transition-delay:620ms"><span class="y" style="height:28%"></span><span class="n" style="height:64%"></span><span class="s" style="height:8%"></span></span></span><span class="cell h"><span class="fill" style="transition-delay:740ms"><span class="y" style="height:40%"></span><span class="n" style="height:20%"></span><span class="s" style="height:40%"></span></span></span><span class="cell h"><span class="fill" style="transition-delay:860ms"><span class="y" style="height:66%"></span><span class="n" style="height:26%"></span><span class="s" style="height:8%"></span></span></span><span class="cell k3"></span><span class="cell k2"></span><span class="cell k3"></span><span class="cell h"><span class="fill" style="transition-delay:520ms"><span class="y" style="height:12%"></span><span class="n" style="height:8%"></span><span class="s" style="height:80%"></span></span></span><span class="cell h"><span class="fill" style="transition-delay:640ms"><span class="y" style="height:52%"></span><span class="n" style="height:40%"></span><span class="s" style="height:8%"></span></span></span><span class="cell h"><span class="fill" style="transition-delay:760ms"><span class="y" style="height:30%"></span><span class="n" style="height:62%"></span><span class="s" style="height:8%"></span></span></span><span class="cell h"><span class="fill" style="transition-delay:880ms"><span class="y" style="height:74%"></span><span class="n" style="height:18%"></span><span class="s" style="height:8%"></span></span></span><span class="cell h"><span class="fill" style="transition-delay:1000ms"><span class="y" style="height:6%"></span><span class="n" style="height:6%"></span><span class="s" style="height:88%"></span></span></span><span class="cell h"><span class="fill" style="transition-delay:1120ms"><span class="y" style="height:45%"></span><span class="n" style="height:45%"></span><span class="s" style="height:10%"></span></span></span></div>
+      <figcaption class="grid-legend">
+        <span><i class="seen"></i>answers we see</span>
+        <span><i class="pred"></i>answers we predict</span>
+        <span><i class="na"></i>share for “not asked”</span>
+      </figcaption>
+    </figure>
+  </div>
+</header>
+
+<div class="scores">
+  <div class="wrap">
+    <section class="band" aria-labelledby="scores-h">
+      <div class="band-head">
+        <h2 id="scores-h">Test-phase skill</h2>
+        <p class="scale">0 = the crowd’s answer shares, 1 = perfect</p>
+      </div>
+      <dl class="score-row">
+        <div><dd>0.48</dd><dt>Overall</dt></div>
+        <div><dd>0.34</dd><dt>UNICEF</dt></div>
+        <div><dd>0.23</dd><dt>World Bank</dt></div>
+        <div><dd>0.87</dd><dt>UNHCR</dt></div>
+      </dl>
+      <p class="band-note">Skill compares the log probability we gave to each true answer with that of the crowd’s answer shares. Overall is the mean of the three surveys.</p>
+    </section>
+  </div>
+</div>
+
+<main>
+<div class="wrap">
+
+<section class="block" id="video" hidden>
+  <h2 class="sh">Video</h2>
+  <div class="video" id="video-frame"></div>
+</section>
+
+<section class="block" id="task">
+  <h2 class="sh">The task</h2>
+  <div class="prose">
+    <p class="lead">Each survey is a table with one row per person and one column per question. For some people we see every answer. For the rest we see only a few background answers, such as country or age, and must give a probability to every possible answer of every other question, including <span class="hl">“not asked”</span> when the questionnaire skipped it.</p>
+    <p>The score is the log probability given to the answer that was really there, so a confident wrong answer costs far more than an honest “60 to 40”.</p>
+  </div>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr><th>Survey</th><th class="num">People with known answers</th><th class="num">Hidden people</th><th class="num">Questions to predict</th><th class="num">Hidden answers</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>UNICEF<span class="sub">Adults in 10 countries on COVID-19 vaccines, child immunisation and religious leaders</span></td><td class="num">16,373</td><td class="num">3,473</td><td class="num">12</td><td class="num">41,676</td></tr>
+        <tr><td>World Bank<span class="sub">Job seekers in southern Africa taking an online skills assessment</span></td><td class="num">5,715</td><td class="num">1,212</td><td class="num">76</td><td class="num">92,112</td></tr>
+        <tr><td>UNHCR<span class="sub">Syrian refugee households in four countries of asylum</span></td><td class="num">8,900</td><td class="num">1,449</td><td class="num">213</td><td class="num">308,637</td></tr>
+        <tr class="total"><td>Total</td><td class="num">30,988</td><td class="num">6,134</td><td class="num">301</td><td class="num">442,425</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note prose">The real answers stay with the organisers: the code runs on their server and learns from scratch every time. We developed on practice data of the same shape.</p>
+</section>
+
+<section class="block" id="method">
+  <h2 class="sh">Method</h2>
+  <div class="prose">
+    <p class="lead">For every hidden answer we give a probability to each option and to “not asked”, using only that person’s background answers and the answers of the people we can see. Eleven experts make this prediction in different ways, from counting similar people to a pretrained table model, and each question gets <span class="hl">its own blend of the experts</span>, weighted by how well each one guessed people it had not seen. Skip rules are learned rather than assumed: <span class="hl">“not asked” is predicted like any other answer</span>, from how often each earlier answer led to the question.</p>
+  </div>
+
+  <h3>What makes it work</h3>
+  <ul class="ideas">
+    <li><span class="pill main">Per-question blend of 11 experts</span><p>Each question gets its own expert weights: on one question the Trait model leads, on another Similar people does.</p></li>
+    <li><span class="pill main">“Not asked” predicted as an answer</span><p>Being skipped gets its own probability, like Yes and No, instead of a fixed rule.</p></li>
+    <li><span class="pill">Learned skip rules</span><p>How often an earlier answer leads to a question is counted on the people we can see. A rule is made strict only if none of them ever breaks it.</p></li>
+    <li><span class="pill">Weights fitted on the competition score</span><p>Weights are chosen on five exams, each on people held out from learning, with the same log score the organisers use.</p></li>
+    <li><span class="pill">Floor-aware calibration</span><p>The scorer mixes every answer with a floor of 0.001, so we submit the answer that is best after that mixing.</p></li>
+  </ul>
+
+  <figure class="figure">
+    <p class="note scroll-hint">Scroll sideways to see the whole figure.</p>
+    <div class="svgbox"><svg role="img" aria-label="Pipeline: known people are split into groups; in each exam every expert learns on the other groups and guesses the held-out group; per-question weights blend the eleven experts; the blend is calibrated into probabilities for each answer and for not asked" xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 1304 688">
+<rect x="0" y="0" width="1304" height="688" fill="#FFFFFF"/>
+<g>
+<g>
+<rect x="37.2" y="589.6" width="17.6" height="13.6" fill="#FF7B68"/>
+<rect x="58.0" y="589.6" width="17.6" height="13.6" fill="#C8102E"/>
+<rect x="78.8" y="589.6" width="17.6" height="13.6" fill="#C8102E"/>
+<rect x="99.6" y="589.6" width="17.6" height="13.6" fill="#FF7B68"/>
+<rect x="120.4" y="589.6" width="17.6" height="13.6" fill="#FFB3A7"/>
+<rect x="141.2" y="589.6" width="17.6" height="13.6" fill="#F3D3CC"/>
+<rect x="37.2" y="572.8" width="17.6" height="13.6" fill="#F3D3CC"/>
+<rect x="58.0" y="572.8" width="17.6" height="13.6" fill="#FF7B68"/>
+<rect x="78.8" y="572.8" width="17.6" height="13.6" fill="#F4EDE4"/>
+<rect x="99.6" y="572.8" width="17.6" height="13.6" fill="#FF7B68"/>
+<rect x="120.4" y="572.8" width="17.6" height="13.6" fill="#F3D3CC"/>
+<rect x="141.2" y="572.8" width="17.6" height="13.6" fill="#F3D3CC"/>
+<rect x="37.2" y="556.0" width="17.6" height="13.6" fill="#FFB3A7"/>
+<rect x="58.0" y="556.0" width="17.6" height="13.6" fill="#F3D3CC"/>
+<rect x="78.8" y="556.0" width="17.6" height="13.6" fill="#FF7B68"/>
+<rect x="99.6" y="556.0" width="17.6" height="13.6" fill="#FFB3A7"/>
+<rect x="120.4" y="556.0" width="17.6" height="13.6" fill="#FFB3A7"/>
+<rect x="141.2" y="556.0" width="17.6" height="13.6" fill="#F3D3CC"/>
+<rect x="37.2" y="539.2" width="17.6" height="13.6" fill="#C8102E"/>
+<rect x="58.0" y="539.2" width="17.6" height="13.6" fill="#C8102E"/>
+<rect x="78.8" y="539.2" width="17.6" height="13.6" fill="#FFB3A7"/>
+<rect x="99.6" y="539.2" width="17.6" height="13.6" fill="#F4EDE4"/>
+<rect x="120.4" y="539.2" width="17.6" height="13.6" fill="#FFB3A7"/>
+<rect x="141.2" y="539.2" width="17.6" height="13.6" fill="#F4EDE4"/>
+<rect x="32.0" y="533.6" width="132.8" height="74.4" rx="5" fill="none" stroke="#C8102E" stroke-width="1.6"/>
+</g>
+<text x="98.4" y="629.4" font-family="Inter, Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#1C1E21" text-anchor="middle">group 1</text>
+<g>
+<rect x="187.2" y="589.6" width="17.6" height="13.6" fill="#F4EDE4"/>
+<rect x="208.0" y="589.6" width="17.6" height="13.6" fill="#FFB3A7"/>
+<rect x="228.8" y="589.6" width="17.6" height="13.6" fill="#C8102E"/>
+<rect x="249.6" y="589.6" width="17.6" height="13.6" fill="#FF7B68"/>
+<rect x="270.4" y="589.6" width="17.6" height="13.6" fill="#FFB3A7"/>
+<rect x="291.2" y="589.6" width="17.6" height="13.6" fill="#FFB3A7"/>
+<rect x="187.2" y="572.8" width="17.6" height="13.6" fill="#FF7B68"/>
+<rect x="208.0" y="572.8" width="17.6" height="13.6" fill="#FFB3A7"/>
+<rect x="228.8" y="572.8" width="17.6" height="13.6" fill="#FFB3A7"/>
+<rect x="249.6" y="572.8" width="17.6" height="13.6" fill="#F4EDE4"/>
+<rect x="270.4" y="572.8" width="17.6" height="13.6" fill="#C8102E"/>
+<rect x="291.2" y="572.8" width="17.6" height="13.6" fill="#C8102E"/>
+<rect x="187.2" y="556.0" width="17.6" height="13.6" fill="#F3D3CC"/>
+<rect x="208.0" y="556.0" width="17.6" height="13.6" fill="#FFB3A7"/>
+<rect x="228.8" y="556.0" width="17.6" height="13.6" fill="#F3D3CC"/>
+<rect x="249.6" y="556.0" width="17.6" height="13.6" fill="#FF7B68"/>
+<rect x="270.4" y="556.0" width="17.6" height="13.6" fill="#FF7B68"/>
+<rect x="291.2" y="556.0" width="17.6" height="13.6" fill="#F4EDE4"/>
+<rect x="187.2" y="539.2" width="17.6" height="13.6" fill="#FF7B68"/>
+<rect x="208.0" y="539.2" width="17.6" height="13.6" fill="#FFB3A7"/>
+<rect x="228.8" y="539.2" width="17.6" height="13.6" fill="#F4EDE4"/>
+<rect x="249.6" y="539.2" width="17.6" height="13.6" fill="#C8102E"/>
+<rect x="270.4" y="539.2" width="17.6" height="13.6" fill="#C8102E"/>
+<rect x="291.2" y="539.2" width="17.6" height="13.6" fill="#C8102E"/>
+<rect x="182.0" y="533.6" width="132.8" height="74.4" rx="5" fill="none" stroke="#C8102E" stroke-width="1.6"/>
+</g>
+<text x="248.4" y="629.4" font-family="Inter, Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#1C1E21" text-anchor="middle">group 2</text>
+<g>
+<rect x="337.2" y="589.6" width="17.6" height="13.6" fill="#FFB3A7"/>
+<rect x="358.0" y="589.6" width="17.6" height="13.6" fill="#FF7B68"/>
+<rect x="378.8" y="589.6" width="17.6" height="13.6" fill="#FF7B68"/>
+<rect x="399.6" y="589.6" width="17.6" height="13.6" fill="#FF7B68"/>
+<rect x="420.4" y="589.6" width="17.6" height="13.6" fill="#FF7B68"/>
+<rect x="441.2" y="589.6" width="17.6" height="13.6" fill="#FFB3A7"/>
+<rect x="337.2" y="572.8" width="17.6" height="13.6" fill="#FF7B68"/>
+<rect x="358.0" y="572.8" width="17.6" height="13.6" fill="#FFB3A7"/>
+<rect x="378.8" y="572.8" width="17.6" height="13.6" fill="#F4EDE4"/>
+<rect x="399.6" y="572.8" width="17.6" height="13.6" fill="#C8102E"/>
+<rect x="420.4" y="572.8" width="17.6" height="13.6" fill="#FF7B68"/>
+<rect x="441.2" y="572.8" width="17.6" height="13.6" fill="#F4EDE4"/>
+<rect x="337.2" y="556.0" width="17.6" height="13.6" fill="#C8102E"/>
+<rect x="358.0" y="556.0" width="17.6" height="13.6" fill="#FFB3A7"/>
+<rect x="378.8" y="556.0" width="17.6" height="13.6" fill="#F4EDE4"/>
+<rect x="399.6" y="556.0" width="17.6" height="13.6" fill="#F3D3CC"/>
+<rect x="420.4" y="556.0" width="17.6" height="13.6" fill="#C8102E"/>
+<rect x="441.2" y="556.0" width="17.6" height="13.6" fill="#F3D3CC"/>
+<rect x="337.2" y="539.2" width="17.6" height="13.6" fill="#F4EDE4"/>
+<rect x="358.0" y="539.2" width="17.6" height="13.6" fill="#F3D3CC"/>
+<rect x="378.8" y="539.2" width="17.6" height="13.6" fill="#FFB3A7"/>
+<rect x="399.6" y="539.2" width="17.6" height="13.6" fill="#FFB3A7"/>
+<rect x="420.4" y="539.2" width="17.6" height="13.6" fill="#FFB3A7"/>
+<rect x="441.2" y="539.2" width="17.6" height="13.6" fill="#FF7B68"/>
+<rect x="332.0" y="533.6" width="132.8" height="74.4" rx="5" fill="none" stroke="#C8102E" stroke-width="1.6"/>
+</g>
+<text x="398.4" y="629.4" font-family="Inter, Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#1C1E21" text-anchor="middle">group 3</text>
+<g>
+<rect x="487.2" y="589.6" width="17.6" height="13.6" fill="#F3D3CC"/>
+<rect x="508.0" y="589.6" width="17.6" height="13.6" fill="#F4EDE4"/>
+<rect x="528.8" y="589.6" width="17.6" height="13.6" fill="#F4EDE4"/>
+<rect x="549.6" y="589.6" width="17.6" height="13.6" fill="#FF7B68"/>
+<rect x="570.4" y="589.6" width="17.6" height="13.6" fill="#FFB3A7"/>
+<rect x="591.2" y="589.6" width="17.6" height="13.6" fill="#F4EDE4"/>
+<rect x="487.2" y="572.8" width="17.6" height="13.6" fill="#FFB3A7"/>
+<rect x="508.0" y="572.8" width="17.6" height="13.6" fill="#F4EDE4"/>
+<rect x="528.8" y="572.8" width="17.6" height="13.6" fill="#F3D3CC"/>
+<rect x="549.6" y="572.8" width="17.6" height="13.6" fill="#F4EDE4"/>
+<rect x="570.4" y="572.8" width="17.6" height="13.6" fill="#F4EDE4"/>
+<rect x="591.2" y="572.8" width="17.6" height="13.6" fill="#F4EDE4"/>
+<rect x="487.2" y="556.0" width="17.6" height="13.6" fill="#FFB3A7"/>
+<rect x="508.0" y="556.0" width="17.6" height="13.6" fill="#FF7B68"/>
+<rect x="528.8" y="556.0" width="17.6" height="13.6" fill="#F3D3CC"/>
+<rect x="549.6" y="556.0" width="17.6" height="13.6" fill="#C8102E"/>
+<rect x="570.4" y="556.0" width="17.6" height="13.6" fill="#FFB3A7"/>
+<rect x="591.2" y="556.0" width="17.6" height="13.6" fill="#F4EDE4"/>
+<rect x="487.2" y="539.2" width="17.6" height="13.6" fill="#FFB3A7"/>
+<rect x="508.0" y="539.2" width="17.6" height="13.6" fill="#C8102E"/>
+<rect x="528.8" y="539.2" width="17.6" height="13.6" fill="#F4EDE4"/>
+<rect x="549.6" y="539.2" width="17.6" height="13.6" fill="#F3D3CC"/>
+<rect x="570.4" y="539.2" width="17.6" height="13.6" fill="#F4EDE4"/>
+<rect x="591.2" y="539.2" width="17.6" height="13.6" fill="#F4EDE4"/>
+<rect x="482.0" y="533.6" width="132.8" height="74.4" rx="5" fill="none" stroke="#C8102E" stroke-width="1.6"/>
+</g>
+<text x="548.4" y="629.4" font-family="Inter, Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#1C1E21" text-anchor="middle">group 4</text>
+<g>
+<rect x="637.2" y="589.6" width="17.6" height="13.6" fill="#FFB3A7"/>
+<rect x="658.0" y="589.6" width="17.6" height="13.6" fill="#F4EDE4"/>
+<rect x="678.8" y="589.6" width="17.6" height="13.6" fill="#F3D3CC"/>
+<rect x="699.6" y="589.6" width="17.6" height="13.6" fill="#F3D3CC"/>
+<rect x="720.4" y="589.6" width="17.6" height="13.6" fill="#C8102E"/>
+<rect x="741.2" y="589.6" width="17.6" height="13.6" fill="#F4EDE4"/>
+<rect x="637.2" y="572.8" width="17.6" height="13.6" fill="#FF7B68"/>
+<rect x="658.0" y="572.8" width="17.6" height="13.6" fill="#C8102E"/>
+<rect x="678.8" y="572.8" width="17.6" height="13.6" fill="#FF7B68"/>
+<rect x="699.6" y="572.8" width="17.6" height="13.6" fill="#FFB3A7"/>
+<rect x="720.4" y="572.8" width="17.6" height="13.6" fill="#C8102E"/>
+<rect x="741.2" y="572.8" width="17.6" height="13.6" fill="#C8102E"/>
+<rect x="637.2" y="556.0" width="17.6" height="13.6" fill="#FF7B68"/>
+<rect x="658.0" y="556.0" width="17.6" height="13.6" fill="#C8102E"/>
+<rect x="678.8" y="556.0" width="17.6" height="13.6" fill="#FFB3A7"/>
+<rect x="699.6" y="556.0" width="17.6" height="13.6" fill="#FFB3A7"/>
+<rect x="720.4" y="556.0" width="17.6" height="13.6" fill="#C8102E"/>
+<rect x="741.2" y="556.0" width="17.6" height="13.6" fill="#FF7B68"/>
+<rect x="637.2" y="539.2" width="17.6" height="13.6" fill="#F4EDE4"/>
+<rect x="658.0" y="539.2" width="17.6" height="13.6" fill="#F4EDE4"/>
+<rect x="678.8" y="539.2" width="17.6" height="13.6" fill="#C8102E"/>
+<rect x="699.6" y="539.2" width="17.6" height="13.6" fill="#F4EDE4"/>
+<rect x="720.4" y="539.2" width="17.6" height="13.6" fill="#F4EDE4"/>
+<rect x="741.2" y="539.2" width="17.6" height="13.6" fill="#FFB3A7"/>
+<rect x="632.0" y="533.6" width="132.8" height="74.4" rx="5" fill="none" stroke="#C8102E" stroke-width="1.6"/>
+</g>
+<text x="698.4" y="629.4" font-family="Inter, Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#1C1E21" text-anchor="middle">group 5</text>
+<path d="M 32.0 636.8 Q 32.0 644.8 40.0 644.8 L 390.4 644.8 Q 398.4 644.8 398.4 652.8 Q 398.4 644.8 406.4 644.8 L 756.8 644.8 Q 764.8 644.8 764.8 636.8" fill="none" stroke="#9A9590" stroke-width="1.4"/>
+<text x="398.4" y="671.76" font-family="Inter, Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#1C1E21" text-anchor="middle">1000 people with known answers (200 per group)</text>
+</g>
+<g>
+<g>
+<rect x="861.2" y="589.6" width="17.6" height="13.6" fill="#FF7B68"/>
+<rect x="882.0" y="589.6" width="17.6" height="13.6" fill="#FF7B68"/>
+<rect x="902.8" y="589.6" width="17.6" height="13.6" fill="#FFFFFF" stroke="#FFB3A7" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="911.6" y="600.0" font-family="Inter, Arial, Helvetica, sans-serif" font-size="10" font-weight="400" fill="#C8102E" text-anchor="middle">?</text>
+<rect x="923.6" y="589.6" width="17.6" height="13.6" fill="#FFFFFF" stroke="#FFB3A7" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="932.4" y="600.0" font-family="Inter, Arial, Helvetica, sans-serif" font-size="10" font-weight="400" fill="#C8102E" text-anchor="middle">?</text>
+<rect x="944.4" y="589.6" width="17.6" height="13.6" fill="#FFFFFF" stroke="#FFB3A7" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="953.2" y="600.0" font-family="Inter, Arial, Helvetica, sans-serif" font-size="10" font-weight="400" fill="#C8102E" text-anchor="middle">?</text>
+<rect x="965.2" y="589.6" width="17.6" height="13.6" fill="#FFFFFF" stroke="#FFB3A7" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="974.0" y="600.0" font-family="Inter, Arial, Helvetica, sans-serif" font-size="10" font-weight="400" fill="#C8102E" text-anchor="middle">?</text>
+<rect x="861.2" y="572.8" width="17.6" height="13.6" fill="#F3D3CC"/>
+<rect x="882.0" y="572.8" width="17.6" height="13.6" fill="#FFB3A7"/>
+<rect x="902.8" y="572.8" width="17.6" height="13.6" fill="#FFFFFF" stroke="#FFB3A7" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="911.6" y="583.2" font-family="Inter, Arial, Helvetica, sans-serif" font-size="10" font-weight="400" fill="#C8102E" text-anchor="middle">?</text>
+<rect x="923.6" y="572.8" width="17.6" height="13.6" fill="#FFFFFF" stroke="#FFB3A7" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="932.4" y="583.2" font-family="Inter, Arial, Helvetica, sans-serif" font-size="10" font-weight="400" fill="#C8102E" text-anchor="middle">?</text>
+<rect x="944.4" y="572.8" width="17.6" height="13.6" fill="#FFFFFF" stroke="#FFB3A7" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="953.2" y="583.2" font-family="Inter, Arial, Helvetica, sans-serif" font-size="10" font-weight="400" fill="#C8102E" text-anchor="middle">?</text>
+<rect x="965.2" y="572.8" width="17.6" height="13.6" fill="#FFFFFF" stroke="#FFB3A7" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="974.0" y="583.2" font-family="Inter, Arial, Helvetica, sans-serif" font-size="10" font-weight="400" fill="#C8102E" text-anchor="middle">?</text>
+<rect x="861.2" y="556.0" width="17.6" height="13.6" fill="#F3D3CC"/>
+<rect x="882.0" y="556.0" width="17.6" height="13.6" fill="#F4EDE4"/>
+<rect x="902.8" y="556.0" width="17.6" height="13.6" fill="#FFFFFF" stroke="#FFB3A7" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="911.6" y="566.4" font-family="Inter, Arial, Helvetica, sans-serif" font-size="10" font-weight="400" fill="#C8102E" text-anchor="middle">?</text>
+<rect x="923.6" y="556.0" width="17.6" height="13.6" fill="#FFFFFF" stroke="#FFB3A7" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="932.4" y="566.4" font-family="Inter, Arial, Helvetica, sans-serif" font-size="10" font-weight="400" fill="#C8102E" text-anchor="middle">?</text>
+<rect x="944.4" y="556.0" width="17.6" height="13.6" fill="#FFFFFF" stroke="#FFB3A7" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="953.2" y="566.4" font-family="Inter, Arial, Helvetica, sans-serif" font-size="10" font-weight="400" fill="#C8102E" text-anchor="middle">?</text>
+<rect x="965.2" y="556.0" width="17.6" height="13.6" fill="#FFFFFF" stroke="#FFB3A7" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="974.0" y="566.4" font-family="Inter, Arial, Helvetica, sans-serif" font-size="10" font-weight="400" fill="#C8102E" text-anchor="middle">?</text>
+<rect x="861.2" y="539.2" width="17.6" height="13.6" fill="#C8102E"/>
+<rect x="882.0" y="539.2" width="17.6" height="13.6" fill="#FFB3A7"/>
+<rect x="902.8" y="539.2" width="17.6" height="13.6" fill="#FFFFFF" stroke="#FFB3A7" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="911.6" y="549.6" font-family="Inter, Arial, Helvetica, sans-serif" font-size="10" font-weight="400" fill="#C8102E" text-anchor="middle">?</text>
+<rect x="923.6" y="539.2" width="17.6" height="13.6" fill="#FFFFFF" stroke="#FFB3A7" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="932.4" y="549.6" font-family="Inter, Arial, Helvetica, sans-serif" font-size="10" font-weight="400" fill="#C8102E" text-anchor="middle">?</text>
+<rect x="944.4" y="539.2" width="17.6" height="13.6" fill="#FFFFFF" stroke="#FFB3A7" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="953.2" y="549.6" font-family="Inter, Arial, Helvetica, sans-serif" font-size="10" font-weight="400" fill="#C8102E" text-anchor="middle">?</text>
+<rect x="965.2" y="539.2" width="17.6" height="13.6" fill="#FFFFFF" stroke="#FFB3A7" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="974.0" y="549.6" font-family="Inter, Arial, Helvetica, sans-serif" font-size="10" font-weight="400" fill="#C8102E" text-anchor="middle">?</text>
+<rect x="856.0" y="533.6" width="132.8" height="74.4" rx="5" fill="none" stroke="#C8102E" stroke-width="1.6"/>
+</g>
+<text x="922.4" y="629.4" font-family="Inter, Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#1C1E21" text-anchor="middle">500 hidden people</text>
+<text x="922.4" y="647.88" font-family="Inter, Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#62656A" text-anchor="middle">only background answers known</text>
+</g>
+<g>
+<rect x="22.0" y="402.0" width="752.8" height="92.0" rx="7" fill="none" stroke="#B9B2AC" stroke-width="1.2" stroke-dasharray="6 4"/>
+<g>
+<rect x="32.0" y="412.0" width="132.8" height="72.0" rx="5" fill="#FFFFFF" stroke="#C8102E" stroke-width="1.6"/>
+<text x="98.4" y="434.92" font-family="Inter, Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#5A0F0F" text-anchor="middle">Exam 1</text>
+<rect x="44.4" y="454.4" width="18.4" height="18.4" rx="2" fill="#5A0F0F"/>
+<rect x="66.8" y="454.4" width="18.4" height="18.4" rx="2" fill="#F3D3CC"/>
+<rect x="89.2" y="454.4" width="18.4" height="18.4" rx="2" fill="#F3D3CC"/>
+<rect x="111.6" y="454.4" width="18.4" height="18.4" rx="2" fill="#F3D3CC"/>
+<rect x="134.0" y="454.4" width="18.4" height="18.4" rx="2" fill="#F3D3CC"/>
+</g>
+<g>
+<line x1="98.4" y1="528.8" x2="98.4" y2="497.6" stroke="#1C1E21" stroke-width="1.4"/>
+<polygon points="98.4,487.2 94.0,498.4 102.8,498.4" fill="#1C1E21"/>
+</g>
+<g>
+<line x1="98.4" y1="400.0" x2="98.4" y2="382.4" stroke="#1C1E21" stroke-width="1.4"/>
+<polygon points="98.4,372.0 94.0,383.2 102.8,383.2" fill="#1C1E21"/>
+</g>
+<g>
+<rect x="182.0" y="412.0" width="132.8" height="72.0" rx="5" fill="#FFFFFF" stroke="#C8102E" stroke-width="1.6"/>
+<text x="248.4" y="434.92" font-family="Inter, Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#5A0F0F" text-anchor="middle">Exam 2</text>
+<rect x="194.4" y="454.4" width="18.4" height="18.4" rx="2" fill="#F3D3CC"/>
+<rect x="216.8" y="454.4" width="18.4" height="18.4" rx="2" fill="#5A0F0F"/>
+<rect x="239.2" y="454.4" width="18.4" height="18.4" rx="2" fill="#F3D3CC"/>
+<rect x="261.6" y="454.4" width="18.4" height="18.4" rx="2" fill="#F3D3CC"/>
+<rect x="284.0" y="454.4" width="18.4" height="18.4" rx="2" fill="#F3D3CC"/>
+</g>
+<g>
+<line x1="248.4" y1="528.8" x2="248.4" y2="497.6" stroke="#1C1E21" stroke-width="1.4"/>
+<polygon points="248.4,487.2 244.0,498.4 252.8,498.4" fill="#1C1E21"/>
+</g>
+<g>
+<line x1="248.4" y1="400.0" x2="248.4" y2="382.4" stroke="#1C1E21" stroke-width="1.4"/>
+<polygon points="248.4,372.0 244.0,383.2 252.8,383.2" fill="#1C1E21"/>
+</g>
+<g>
+<rect x="332.0" y="412.0" width="132.8" height="72.0" rx="5" fill="#FFFFFF" stroke="#C8102E" stroke-width="1.6"/>
+<text x="398.4" y="434.92" font-family="Inter, Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#5A0F0F" text-anchor="middle">Exam 3</text>
+<rect x="344.4" y="454.4" width="18.4" height="18.4" rx="2" fill="#F3D3CC"/>
+<rect x="366.8" y="454.4" width="18.4" height="18.4" rx="2" fill="#F3D3CC"/>
+<rect x="389.2" y="454.4" width="18.4" height="18.4" rx="2" fill="#5A0F0F"/>
+<rect x="411.6" y="454.4" width="18.4" height="18.4" rx="2" fill="#F3D3CC"/>
+<rect x="434.0" y="454.4" width="18.4" height="18.4" rx="2" fill="#F3D3CC"/>
+</g>
+<g>
+<line x1="398.4" y1="528.8" x2="398.4" y2="497.6" stroke="#1C1E21" stroke-width="1.4"/>
+<polygon points="398.4,487.2 394.0,498.4 402.8,498.4" fill="#1C1E21"/>
+</g>
+<g>
+<line x1="398.4" y1="400.0" x2="398.4" y2="382.4" stroke="#1C1E21" stroke-width="1.4"/>
+<polygon points="398.4,372.0 394.0,383.2 402.8,383.2" fill="#1C1E21"/>
+</g>
+<g>
+<rect x="482.0" y="412.0" width="132.8" height="72.0" rx="5" fill="#FFFFFF" stroke="#C8102E" stroke-width="1.6"/>
+<text x="548.4" y="434.92" font-family="Inter, Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#5A0F0F" text-anchor="middle">Exam 4</text>
+<rect x="494.4" y="454.4" width="18.4" height="18.4" rx="2" fill="#F3D3CC"/>
+<rect x="516.8" y="454.4" width="18.4" height="18.4" rx="2" fill="#F3D3CC"/>
+<rect x="539.2" y="454.4" width="18.4" height="18.4" rx="2" fill="#F3D3CC"/>
+<rect x="561.6" y="454.4" width="18.4" height="18.4" rx="2" fill="#5A0F0F"/>
+<rect x="584.0" y="454.4" width="18.4" height="18.4" rx="2" fill="#F3D3CC"/>
+</g>
+<g>
+<line x1="548.4" y1="528.8" x2="548.4" y2="497.6" stroke="#1C1E21" stroke-width="1.4"/>
+<polygon points="548.4,487.2 544.0,498.4 552.8,498.4" fill="#1C1E21"/>
+</g>
+<g>
+<line x1="548.4" y1="400.0" x2="548.4" y2="382.4" stroke="#1C1E21" stroke-width="1.4"/>
+<polygon points="548.4,372.0 544.0,383.2 552.8,383.2" fill="#1C1E21"/>
+</g>
+<g>
+<rect x="632.0" y="412.0" width="132.8" height="72.0" rx="5" fill="#FFFFFF" stroke="#C8102E" stroke-width="1.6"/>
+<text x="698.4" y="434.92" font-family="Inter, Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#5A0F0F" text-anchor="middle">Exam 5</text>
+<rect x="644.4" y="454.4" width="18.4" height="18.4" rx="2" fill="#F3D3CC"/>
+<rect x="666.8" y="454.4" width="18.4" height="18.4" rx="2" fill="#F3D3CC"/>
+<rect x="689.2" y="454.4" width="18.4" height="18.4" rx="2" fill="#F3D3CC"/>
+<rect x="711.6" y="454.4" width="18.4" height="18.4" rx="2" fill="#F3D3CC"/>
+<rect x="734.0" y="454.4" width="18.4" height="18.4" rx="2" fill="#5A0F0F"/>
+</g>
+<g>
+<line x1="698.4" y1="528.8" x2="698.4" y2="497.6" stroke="#1C1E21" stroke-width="1.4"/>
+<polygon points="698.4,487.2 694.0,498.4 702.8,498.4" fill="#1C1E21"/>
+</g>
+<g>
+<line x1="698.4" y1="400.0" x2="698.4" y2="382.4" stroke="#1C1E21" stroke-width="1.4"/>
+<polygon points="698.4,372.0 694.0,383.2 702.8,383.2" fill="#1C1E21"/>
+</g>
+</g>
+<g>
+<g>
+<line x1="922.4" y1="528.8" x2="922.4" y2="382.4" stroke="#1C1E21" stroke-width="1.4" stroke-dasharray="6 4"/>
+<polygon points="922.4,372.0 918.0,383.2 926.8,383.2" fill="#1C1E21"/>
+</g>
+<text x="912.0" y="444.68" font-family="Inter, Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#62656A" text-anchor="end">after the exams:</text>
+<text x="912.0" y="463.88" font-family="Inter, Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#62656A" text-anchor="end">answers for them</text>
+</g>
+<g>
+<rect x="22.0" y="240.0" width="976.8" height="130.0" rx="7" fill="none" stroke="#B9B2AC" stroke-width="1.2" stroke-dasharray="6 4"/>
+<g>
+<rect x="32.0" y="250.0" width="80.8" height="88.0" rx="5" fill="#FFFFFF" stroke="#C8102E" stroke-width="1.6"/>
+<text x="72.4" y="273.04" font-family="Inter, Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#1C1E21" text-anchor="middle">Crowd</text>
+<text x="72.4" y="289.84" font-family="Inter, Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#1C1E21" text-anchor="middle">share</text>
+<rect x="40.0" y="318.4" width="10.4" height="10.4" fill="#5A0F0F" stroke="#C8102E" stroke-width="1"/>
+<rect x="53.6" y="318.4" width="10.4" height="10.4" fill="#5A0F0F" stroke="#C8102E" stroke-width="1"/>
+<rect x="67.2" y="318.4" width="10.4" height="10.4" fill="#5A0F0F" stroke="#C8102E" stroke-width="1"/>
+<rect x="80.8" y="318.4" width="10.4" height="10.4" fill="#5A0F0F" stroke="#C8102E" stroke-width="1"/>
+<rect x="94.4" y="318.4" width="10.4" height="10.4" fill="#5A0F0F" stroke="#C8102E" stroke-width="1"/>
+</g>
+<g>
+<line x1="72.4" y1="248.0" x2="72.4" y2="213.6" stroke="#1C1E21" stroke-width="1.4"/>
+<polygon points="72.4,203.2 68.0,214.4 76.8,214.4" fill="#1C1E21"/>
+</g>
+<g>
+<rect x="119.6" y="250.0" width="80.8" height="88.0" rx="5" fill="#FFFFFF" stroke="#C8102E" stroke-width="1.6"/>
+<text x="160.0" y="273.04" font-family="Inter, Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#1C1E21" text-anchor="middle">Backoff</text>
+<text x="160.0" y="289.84" font-family="Inter, Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#1C1E21" text-anchor="middle">counts</text>
+<rect x="127.6" y="318.4" width="10.4" height="10.4" fill="#5A0F0F" stroke="#C8102E" stroke-width="1"/>
+<rect x="141.2" y="318.4" width="10.4" height="10.4" fill="#5A0F0F" stroke="#C8102E" stroke-width="1"/>
+<rect x="154.8" y="318.4" width="10.4" height="10.4" fill="#5A0F0F" stroke="#C8102E" stroke-width="1"/>
+<rect x="168.4" y="318.4" width="10.4" height="10.4" fill="#5A0F0F" stroke="#C8102E" stroke-width="1"/>
+<rect x="182.0" y="318.4" width="10.4" height="10.4" fill="#5A0F0F" stroke="#C8102E" stroke-width="1"/>
+</g>
+<g>
+<line x1="160.0" y1="248.0" x2="160.0" y2="213.6" stroke="#1C1E21" stroke-width="1.4"/>
+<polygon points="160.0,203.2 155.6,214.4 164.4,214.4" fill="#1C1E21"/>
+</g>
+<g>
+<rect x="207.2" y="250.0" width="80.8" height="88.0" rx="5" fill="#FFFFFF" stroke="#C8102E" stroke-width="1.6"/>
+<text x="247.6" y="273.04" font-family="Inter, Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#1C1E21" text-anchor="middle">Tuned</text>
+<text x="247.6" y="289.84" font-family="Inter, Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#1C1E21" text-anchor="middle">backoff</text>
+<rect x="215.2" y="318.4" width="10.4" height="10.4" fill="#5A0F0F" stroke="#C8102E" stroke-width="1"/>
+<rect x="228.8" y="318.4" width="10.4" height="10.4" fill="#5A0F0F" stroke="#C8102E" stroke-width="1"/>
+<rect x="242.4" y="318.4" width="10.4" height="10.4" fill="#5A0F0F" stroke="#C8102E" stroke-width="1"/>
+<rect x="256.0" y="318.4" width="10.4" height="10.4" fill="#5A0F0F" stroke="#C8102E" stroke-width="1"/>
+<rect x="269.6" y="318.4" width="10.4" height="10.4" fill="#5A0F0F" stroke="#C8102E" stroke-width="1"/>
+</g>
+<g>
+<line x1="247.6" y1="248.0" x2="247.6" y2="213.6" stroke="#1C1E21" stroke-width="1.4"/>
+<polygon points="247.6,203.2 243.2,214.4 252.0,214.4" fill="#1C1E21"/>
+</g>
+<g>
+<rect x="294.8" y="250.0" width="80.8" height="88.0" rx="5" fill="#FFFFFF" stroke="#C8102E" stroke-width="1.6"/>
+<text x="335.2" y="281.44" font-family="Inter, Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#1C1E21" text-anchor="middle">AODE</text>
+<rect x="302.8" y="318.4" width="10.4" height="10.4" fill="#5A0F0F" stroke="#C8102E" stroke-width="1"/>
+<rect x="316.4" y="318.4" width="10.4" height="10.4" fill="#5A0F0F" stroke="#C8102E" stroke-width="1"/>
+<rect x="330.0" y="318.4" width="10.4" height="10.4" fill="#5A0F0F" stroke="#C8102E" stroke-width="1"/>
+<rect x="343.6" y="318.4" width="10.4" height="10.4" fill="#5A0F0F" stroke="#C8102E" stroke-width="1"/>
+<rect x="357.2" y="318.4" width="10.4" height="10.4" fill="#5A0F0F" stroke="#C8102E" stroke-width="1"/>
+</g>
+<g>
+<line x1="335.2" y1="248.0" x2="335.2" y2="213.6" stroke="#1C1E21" stroke-width="1.4"/>
+<polygon points="335.2,203.2 330.8,214.4 339.6,214.4" fill="#1C1E21"/>
+</g>
+<g>
+<rect x="382.4" y="250.0" width="80.8" height="88.0" rx="5" fill="#FBF4EE" stroke="#C8102E" stroke-width="1.6"/>
+<text x="422.8" y="273.04" font-family="Inter, Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#1C1E21" text-anchor="middle">Latent</text>
+<text x="422.8" y="289.84" font-family="Inter, Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#1C1E21" text-anchor="middle">classes</text>
+<rect x="390.4" y="318.4" width="10.4" height="10.4" fill="#5A0F0F" stroke="#C8102E" stroke-width="1"/>
+<rect x="404.0" y="318.4" width="10.4" height="10.4" fill="#5A0F0F" stroke="#C8102E" stroke-width="1"/>
+<rect x="417.6" y="318.4" width="10.4" height="10.4" fill="#5A0F0F" stroke="#C8102E" stroke-width="1"/>
+<rect x="431.2" y="318.4" width="10.4" height="10.4" fill="#5A0F0F" stroke="#C8102E" stroke-width="1"/>
+<rect x="444.8" y="318.4" width="10.4" height="10.4" fill="#5A0F0F" stroke="#C8102E" stroke-width="1"/>
+</g>
+<g>
+<line x1="422.8" y1="248.0" x2="422.8" y2="213.6" stroke="#1C1E21" stroke-width="1.4"/>
+<polygon points="422.8,203.2 418.4,214.4 427.2,214.4" fill="#1C1E21"/>
+</g>
+<g>
+<rect x="470.0" y="250.0" width="80.8" height="88.0" rx="5" fill="#FBF4EE" stroke="#5A0F0F" stroke-width="3"/>
+<text x="510.4" y="273.04" font-family="Inter, Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#1C1E21" text-anchor="middle">Trait +</text>
+<text x="510.4" y="289.84" font-family="Inter, Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#1C1E21" text-anchor="middle">skip graph</text>
+<rect x="478.0" y="318.4" width="10.4" height="10.4" fill="#5A0F0F" stroke="#C8102E" stroke-width="1"/>
+<rect x="491.6" y="318.4" width="10.4" height="10.4" fill="#5A0F0F" stroke="#C8102E" stroke-width="1"/>
+<rect x="505.2" y="318.4" width="10.4" height="10.4" fill="#5A0F0F" stroke="#C8102E" stroke-width="1"/>
+<rect x="518.8" y="318.4" width="10.4" height="10.4" fill="#5A0F0F" stroke="#C8102E" stroke-width="1"/>
+<rect x="532.4" y="318.4" width="10.4" height="10.4" fill="#5A0F0F" stroke="#C8102E" stroke-width="1"/>
+</g>
+<g>
+<line x1="510.4" y1="248.0" x2="510.4" y2="213.6" stroke="#1C1E21" stroke-width="1.4"/>
+<polygon points="510.4,203.2 506.0,214.4 514.8,214.4" fill="#1C1E21"/>
+</g>
+<g>
+<rect x="557.6" y="250.0" width="80.8" height="88.0" rx="5" fill="#F4EDE4" stroke="#C8102E" stroke-width="1.6"/>
+<text x="598.0" y="273.04" font-family="Inter, Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#1C1E21" text-anchor="middle">Logistic</text>
+<text x="598.0" y="289.84" font-family="Inter, Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#1C1E21" text-anchor="middle">model</text>
+<rect x="565.6" y="318.4" width="10.4" height="10.4" fill="#5A0F0F" stroke="#C8102E" stroke-width="1"/>
+<rect x="579.2" y="318.4" width="10.4" height="10.4" fill="#5A0F0F" stroke="#C8102E" stroke-width="1"/>
+<rect x="592.8" y="318.4" width="10.4" height="10.4" fill="#5A0F0F" stroke="#C8102E" stroke-width="1"/>
+<rect x="606.4" y="318.4" width="10.4" height="10.4" fill="#5A0F0F" stroke="#C8102E" stroke-width="1"/>
+<rect x="620.0" y="318.4" width="10.4" height="10.4" fill="#5A0F0F" stroke="#C8102E" stroke-width="1"/>
+</g>
+<g>
+<line x1="598.0" y1="248.0" x2="598.0" y2="213.6" stroke="#1C1E21" stroke-width="1.4"/>
+<polygon points="598.0,203.2 593.6,214.4 602.4,214.4" fill="#1C1E21"/>
+</g>
+<g>
+<rect x="645.2" y="250.0" width="80.8" height="88.0" rx="5" fill="#F4EDE4" stroke="#C8102E" stroke-width="1.6"/>
+<text x="685.6" y="273.04" font-family="Inter, Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#1C1E21" text-anchor="middle">Neural</text>
+<text x="685.6" y="289.84" font-family="Inter, Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#1C1E21" text-anchor="middle">net</text>
+<rect x="653.2" y="318.4" width="10.4" height="10.4" fill="#5A0F0F" stroke="#C8102E" stroke-width="1"/>
+<rect x="666.8" y="318.4" width="10.4" height="10.4" fill="#5A0F0F" stroke="#C8102E" stroke-width="1"/>
+<rect x="680.4" y="318.4" width="10.4" height="10.4" fill="#5A0F0F" stroke="#C8102E" stroke-width="1"/>
+<rect x="694.0" y="318.4" width="10.4" height="10.4" fill="#5A0F0F" stroke="#C8102E" stroke-width="1"/>
+<rect x="707.6" y="318.4" width="10.4" height="10.4" fill="#5A0F0F" stroke="#C8102E" stroke-width="1"/>
+</g>
+<g>
+<line x1="685.6" y1="248.0" x2="685.6" y2="213.6" stroke="#1C1E21" stroke-width="1.4"/>
+<polygon points="685.6,203.2 681.2,214.4 690.0,214.4" fill="#1C1E21"/>
+</g>
+<g>
+<rect x="732.8" y="250.0" width="80.8" height="88.0" rx="5" fill="#F4EDE4" stroke="#C8102E" stroke-width="1.6"/>
+<text x="773.2" y="273.04" font-family="Inter, Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#1C1E21" text-anchor="middle">Similar</text>
+<text x="773.2" y="289.84" font-family="Inter, Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#1C1E21" text-anchor="middle">people</text>
+<rect x="740.8" y="318.4" width="10.4" height="10.4" fill="#5A0F0F" stroke="#C8102E" stroke-width="1"/>
+<rect x="754.4" y="318.4" width="10.4" height="10.4" fill="#5A0F0F" stroke="#C8102E" stroke-width="1"/>
+<rect x="768.0" y="318.4" width="10.4" height="10.4" fill="#5A0F0F" stroke="#C8102E" stroke-width="1"/>
+<rect x="781.6" y="318.4" width="10.4" height="10.4" fill="#5A0F0F" stroke="#C8102E" stroke-width="1"/>
+<rect x="795.2" y="318.4" width="10.4" height="10.4" fill="#5A0F0F" stroke="#C8102E" stroke-width="1"/>
+</g>
+<g>
+<line x1="773.2" y1="248.0" x2="773.2" y2="213.6" stroke="#1C1E21" stroke-width="1.4"/>
+<polygon points="773.2,203.2 768.8,214.4 777.6,214.4" fill="#1C1E21"/>
+</g>
+<g>
+<rect x="820.4" y="250.0" width="80.8" height="88.0" rx="5" fill="#F4EDE4" stroke="#C8102E" stroke-width="1.6"/>
+<text x="860.8" y="273.04" font-family="Inter, Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#1C1E21" text-anchor="middle">Gradient</text>
+<text x="860.8" y="289.84" font-family="Inter, Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#1C1E21" text-anchor="middle">boosting</text>
+<rect x="828.4" y="318.4" width="10.4" height="10.4" fill="#5A0F0F" stroke="#C8102E" stroke-width="1"/>
+<rect x="842.0" y="318.4" width="10.4" height="10.4" fill="#5A0F0F" stroke="#C8102E" stroke-width="1"/>
+<rect x="855.6" y="318.4" width="10.4" height="10.4" fill="#5A0F0F" stroke="#C8102E" stroke-width="1"/>
+<rect x="869.2" y="318.4" width="10.4" height="10.4" fill="#5A0F0F" stroke="#C8102E" stroke-width="1"/>
+<rect x="882.8" y="318.4" width="10.4" height="10.4" fill="#5A0F0F" stroke="#C8102E" stroke-width="1"/>
+</g>
+<g>
+<line x1="860.8" y1="248.0" x2="860.8" y2="213.6" stroke="#1C1E21" stroke-width="1.4"/>
+<polygon points="860.8,203.2 856.4,214.4 865.2,214.4" fill="#1C1E21"/>
+</g>
+<g>
+<rect x="908.0" y="250.0" width="80.8" height="88.0" rx="5" fill="#F6DCD4" stroke="#C8102E" stroke-width="1.6"/>
+<text x="948.4" y="273.04" font-family="Inter, Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#1C1E21" text-anchor="middle">TabICL</text>
+<text x="948.4" y="289.84" font-family="Inter, Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#1C1E21" text-anchor="middle">v2</text>
+<rect x="916.0" y="318.4" width="10.4" height="10.4" fill="#5A0F0F" stroke="#C8102E" stroke-width="1"/>
+<rect x="929.6" y="318.4" width="10.4" height="10.4" fill="#FFFFFF" stroke="#C8102E" stroke-width="1"/>
+<rect x="943.2" y="318.4" width="10.4" height="10.4" fill="#FFFFFF" stroke="#C8102E" stroke-width="1"/>
+<rect x="956.8" y="318.4" width="10.4" height="10.4" fill="#FFFFFF" stroke="#C8102E" stroke-width="1"/>
+<rect x="970.4" y="318.4" width="10.4" height="10.4" fill="#FFFFFF" stroke="#C8102E" stroke-width="1"/>
+</g>
+<g>
+<line x1="948.4" y1="248.0" x2="948.4" y2="213.6" stroke="#1C1E21" stroke-width="1.4"/>
+<polygon points="948.4,203.2 944.0,214.4 952.8,214.4" fill="#1C1E21"/>
+</g>
+<g>
+<line x1="34.0" y1="344.8" x2="373.6" y2="344.8" stroke="#C8102E" stroke-width="1.6"/>
+<text x="203.8" y="360.68" font-family="Inter, Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#5A0F0F" text-anchor="middle">counting</text>
+</g>
+<g>
+<line x1="384.4" y1="344.8" x2="548.8" y2="344.8" stroke="#C8102E" stroke-width="1.6"/>
+<text x="466.6" y="360.68" font-family="Inter, Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#5A0F0F" text-anchor="middle">hidden types</text>
+</g>
+<g>
+<line x1="559.6" y1="344.8" x2="899.2" y2="344.8" stroke="#C8102E" stroke-width="1.6"/>
+<text x="729.4" y="360.68" font-family="Inter, Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#5A0F0F" text-anchor="middle">learned from examples</text>
+</g>
+<g>
+<line x1="910.0" y1="344.8" x2="986.8" y2="344.8" stroke="#C8102E" stroke-width="1.6"/>
+<text x="948.4" y="360.68" font-family="Inter, Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#5A0F0F" text-anchor="middle">pretrained</text>
+</g>
+</g>
+<g>
+<rect x="22.0" y="148.0" width="976.8" height="52.0" rx="8" fill="#F4EDE4" stroke="#FF7B68" stroke-width="2"/>
+<text x="510.4" y="180.12" font-family="Inter, Arial, Helvetica, sans-serif" font-size="17" fill="#1C1E21" text-anchor="middle"><tspan font-weight="700">Weights per question</tspan> (from the exams)  →  <tspan font-weight="700">Blend</tspan> the 11 answers  →  <tspan font-weight="700">Calibrate</tspan>: confidence, skip rules, floor</text>
+<g>
+<line x1="510.4" y1="146.0" x2="510.4" y2="118.4" stroke="#1C1E21" stroke-width="1.4"/>
+<polygon points="510.4,108.0 506.0,119.2 514.8,119.2" fill="#1C1E21"/>
+</g>
+</g>
+<g>
+<text x="440.0" y="40.48" font-family="Inter, Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#1C1E21" text-anchor="end">Yes</text>
+<rect x="448.0" y="25.2" width="170.8" height="17.6" fill="#FF7B68"/>
+<text x="622.8" y="40.48" font-family="Inter, Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#1C1E21" text-anchor="start">61%</text>
+<text x="440.0" y="68.48" font-family="Inter, Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#1C1E21" text-anchor="end">No</text>
+<rect x="448.0" y="53.2" width="86.8" height="17.6" fill="#FFB3A7"/>
+<text x="538.8" y="68.48" font-family="Inter, Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#1C1E21" text-anchor="start">31%</text>
+<text x="440.0" y="96.48" font-family="Inter, Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#1C1E21" text-anchor="end">Not asked</text>
+<rect x="448.0" y="81.2" width="22.4" height="17.6" fill="#5A0F0F"/>
+<text x="474.4" y="96.48" font-family="Inter, Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#1C1E21" text-anchor="start">8%</text>
+</g>
+<g>
+<text x="1032.0" y="47.04" font-family="Inter, Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#62656A" text-anchor="start">answer for one hidden person</text>
+<text x="1032.0" y="67.04" font-family="Inter, Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#62656A" text-anchor="start">and one question (illustrative);</text>
+<text x="1032.0" y="87.04" font-family="Inter, Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#62656A" text-anchor="start">“not asked” is an answer too</text>
+<text x="1032.0" y="169.04" font-family="Inter, Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#62656A" text-anchor="start">weights are fitted on the exams,</text>
+<text x="1032.0" y="189.04" font-family="Inter, Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#62656A" text-anchor="start">then used for the 500 hidden</text>
+<text x="1032.0" y="279.04" font-family="Inter, Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#62656A" text-anchor="start">11 experts of 4 kinds</text>
+<rect x="1032.0" y="288.4" width="10.4" height="10.4" fill="#5A0F0F" stroke="#C8102E" stroke-width="1"/>
+<text x="1048.0" y="298.64" font-family="Inter, Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#62656A" text-anchor="start">exam taken</text>
+<rect x="1142.0" y="288.4" width="10.4" height="10.4" fill="#FFFFFF" stroke="#C8102E" stroke-width="1"/>
+<text x="1158.0" y="298.64" font-family="Inter, Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#62656A" text-anchor="start">skipped</text>
+<text x="1032.0" y="318.64" font-family="Inter, Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#62656A" text-anchor="start">(TabICL is slow: one exam)</text>
+<text x="1032.0" y="423.04" font-family="Inter, Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#62656A" text-anchor="start">in exam k every expert learns</text>
+<text x="1032.0" y="443.04" font-family="Inter, Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#62656A" text-anchor="start">on 4 groups (800 people) and</text>
+<text x="1032.0" y="463.04" font-family="Inter, Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#62656A" text-anchor="start">guesses group k (200 people)</text>
+<rect x="1032.0" y="472.4" width="10.4" height="10.4" rx="1" fill="#5A0F0F"/>
+<text x="1048.0" y="482.64" font-family="Inter, Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#62656A" text-anchor="start">guess</text>
+<rect x="1102.0" y="472.4" width="10.4" height="10.4" rx="1" fill="#F3D3CC"/>
+<text x="1118.0" y="482.64" font-family="Inter, Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#62656A" text-anchor="start">learn</text>
+<text x="1032.0" y="565.84" font-family="Inter, Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#62656A" text-anchor="start">table of answers:</text>
+<text x="1032.0" y="585.84" font-family="Inter, Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#62656A" text-anchor="start">one row per person</text>
+</g>
+</svg></div>
+    <figcaption>How one survey is processed. Group sizes are illustrative: the real run splits the known people into five groups and holds five exams.</figcaption>
+  </figure>
+
+  <h3>The eleven experts</h3>
+  <dl class="kinds">
+    <div><dt>Counting</dt><dd>Crowd share, Backoff counts, Tuned backoff, AODE</dd></div>
+    <div><dt>Hidden types</dt><dd>Latent classes, Trait + skip graph</dd></div>
+    <div><dt>Learned from examples</dt><dd>Logistic model, Neural net, Similar people, Gradient boosting</dd></div>
+    <div><dt>Pretrained</dt><dd>TabICL v2, added as a second step on top of the blend</dd></div>
+  </dl>
+
+  <h3>Inputs and fitting</h3>
+  <ul class="plain prose">
+    <li>Only the background answers of hidden people are used. Question text, respondent IDs, row order and excluded columns are not.</li>
+    <li>Everything is fitted inside <code>predict()</code> on the people we can see; only TabICL v2 is pretrained.</li>
+    <li>The same code runs on all three surveys; nothing is tuned for one of them.</li>
+  </ul>
+</section>
+
+<section class="block" id="results">
+  <h2 class="sh">Results</h2>
+  <h3>On the organisers’ practice data</h3>
+  <div class="table-scroll">
+    <table class="fit">
+      <thead>
+        <tr><th>Survey</th><th class="num">Our skill</th><th class="num">Best possible skill</th><th class="num">Most likely answer correct, ours</th><th class="num">Same, crowd shares</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>UNICEF</td><td class="num">0.3967</td><td class="num">0.3979</td><td class="num">68.7%</td><td class="num">39.1%</td></tr>
+        <tr><td>World Bank</td><td class="num">0.2910</td><td class="num">0.2929</td><td class="num">59.9%</td><td class="num">41.6%</td></tr>
+        <tr><td>UNHCR</td><td class="num">0.2337</td><td class="num">0.2353</td><td class="num">78.6%</td><td class="num">71.5%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note prose">The practice data come from a public generator, so the best possible skill can be computed exactly. The last two columns are top-1 accuracy, a different measure from skill.</p>
+
+  <h3>What helped</h3>
+  <div class="table-scroll">
+    <table class="short">
+      <thead><tr><th>Added</th><th class="num">Skill gain</th></tr></thead>
+      <tbody>
+        <tr><td>Backoff counts, Logistic model, Neural net, Similar people, Gradient boosting</td><td class="num pos">+0.035</td></tr>
+        <tr><td>Similar people, Gradient boosting, TabICL v2 and calibration, added to the first version<span class="sub">First version: Crowd share, Logistic model, Neural net, simple counts</span></td><td class="num pos">+0.024</td></tr>
+        <tr><td>Tuned backoff, AODE, Latent classes, Trait + skip graph<span class="sub">+0.0007 on the organisers’ practice data</span></td><td class="num zero">0.000</td></tr>
+        <tr><td>Skip graph inside the Trait model<span class="sub">That expert alone, on UNICEF practice data</span></td><td class="num pos">+0.18</td></tr>
+        <tr class="rejected"><td>Did not help: a separate stopping rule for the Logistic model and Neural net</td><td class="num zero">−0.002</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note prose">Mean paired gain on our own simulators of the three surveys (synthetic data), unless noted.</p>
+</section>
+
+<section class="block" id="resources">
+  <h2 class="sh">Models, data, compute</h2>
+  <dl class="facts prose">
+    <div><dt>Pretrained models</dt><dd>TabICL v2 (Hugging Face <code>jingang/TabICL</code>, <code>tabicl-classifier-v2-20260212.ckpt</code>), used as is, no fine-tuning.</dd></div>
+    <div><dt>External data</dt><dd>None. Only the organisers’ practice data and our own simulated data, used for validation only.</dd></div>
+    <div><dt>Compute</dt><dd>A test run of the full pipeline on one NVIDIA L4 (Google Colab, 8 CPU cores) took 1,204 s of the 3,600 s budget, with 6.4 GB peak memory.</dd></div>
+  </dl>
+</section>
+
+<section class="block" id="limitations">
+  <h2 class="sh">Limitations</h2>
+  <ul class="plain prose">
+    <li>All gains from individual parts of the method were measured on synthetic data, not on real respondents. The real test gives only one overall score, so it does not show which part helped.</li>
+    <li>The method learns only from the people with known answers in the same survey and sees only the hidden people’s background answers. With few known answers, hidden people unlike anyone known, or background answers that say little about the other questions, the forecast falls back to the crowd’s answer shares.</li>
+    <li>Slow experts are dropped when the time budget runs out, so on slower hardware or a survey with many more questions the result can be weaker.</li>
+  </ul>
+</section>
+
+</div>
+</main>
+
+<section class="repro" id="reproduce" aria-labelledby="repro-h">
+  <div class="wrap">
+    <h2 class="sh" id="repro-h">Reproducibility</h2>
+    <p class="repro-url"><a href="https://github.com/stayves/simulacrabench-nis">github.com/stayves/simulacrabench-nis</a></p>
+    <p class="prose">MIT licence, commit <code>1006866</code>. Expected skill on the practice data: 0.3967 (UNICEF), 0.2910 (World Bank), 0.2337 (UNHCR).</p>
+    <ol class="steps prose">
+      <li>Download <code>tabicl-classifier-v2-20260212.ckpt</code> from Hugging Face <code>jingang/TabICL</code> and place it next to <code>main.py</code>.</li>
+      <li>Install the requirements: <code>pip install -r requirements.txt</code>.</li>
+      <li>In a clone of the organisers’ starter kit (<a href="https://github.com/SituatedEvals/public">github.com/SituatedEvals/public</a>, revision <code>5c69e17</code>), build a practice survey and score the code. Repeat for <code>world_bank</code> and <code>unhcr</code>.
+<pre class="cmd"><code>python make_sandbox.py --schema data/unicef.json --out _sandbox/unicef
+python score.py --submission /path/to/simulacrabench-nis \
+  --data _sandbox/unicef --schema data/unicef.json --phase 2</code></pre></li>
+    </ol>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Arnur Togambayev and Semyon Chistyakov, 2026. Code under the MIT licence.</div>
+</footer>
+
+<script>
+  // To show the video: paste the YouTube video ID between the quotes,
+  // e.g. for https://www.youtube.com/watch?v=abc123XYZ00 write "abc123XYZ00".
+  var YOUTUBE_ID = "";
+
+  (function () {
+    if (YOUTUBE_ID) {
+      var frame = document.createElement("iframe");
+      frame.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(YOUTUBE_ID) + "?rel=0";
+      frame.title = "Video about the method";
+      frame.allow = "accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen";
+      frame.allowFullscreen = true;
+      frame.loading = "lazy";
+      document.getElementById("video-frame").appendChild(frame);
+      document.getElementById("video").hidden = false;
+      document.getElementById("video-btn").hidden = false;
+    }
+    // The poster button appears once poster.pdf is uploaded next to this page.
+    fetch("poster.pdf", { method: "HEAD" }).then(function (r) {
+      if (r.ok) document.getElementById("poster-btn").hidden = false;
+    }).catch(function () {});
+
+    var grid = document.querySelector(".qgrid");
+    if (grid) {
+      requestAnimationFrame(function () {
+        setTimeout(function () { grid.classList.add("done"); }, 450);
+      });
+    }
+  })();
+</script>
+</body>
+</html>
