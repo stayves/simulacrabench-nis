@@ -44,18 +44,17 @@ code, pre { font-family: ui-monospace, "Cascadia Mono", Consolas, "SFMono-Regula
 .topline strong { color: var(--maroon); font-weight: 700; }
 
 /* ---------- hero ---------- */
-.hero .wrap {
+.hero .wrap { padding-top: 64px; padding-bottom: 56px; }
+.hero-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
   gap: 56px;
-  align-items: center;
-  padding-top: 64px;
-  padding-bottom: 56px;
+  align-items: start;
 }
 .hero h1 {
-  margin: 0 0 22px;
+  margin: 0 0 30px;
   color: var(--maroon);
-  font-size: clamp(34px, 4.6vw, 56px);
+  font-size: clamp(34px, 4.6vw, 58px);
   line-height: 1.07;
   font-weight: 800;
   letter-spacing: -0.025em;
@@ -239,7 +238,8 @@ footer .wrap { border-top: 1px solid #E2D6CB; padding-top: 22px; }
 
 /* ---------- small screens ---------- */
 @media (max-width: 900px) {
-  .hero .wrap { grid-template-columns: minmax(0, 1fr); gap: 40px; padding-top: 40px; }
+  .hero .wrap { padding-top: 40px; }
+  .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .qgrid, .grid-legend { margin-left: 0; }
   .kinds { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 22px; }
   .kinds div:nth-child(3) { padding-left: 0; border-left: 0; }
